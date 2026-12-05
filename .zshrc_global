@@ -83,3 +83,7 @@ alias cdmodel='cd $DFT_MODELS'
 
 # rsync recursive, verbose, human-readable, compressed, progress bar
 alias rsynk='rsync -avhz --info=progress2 --info=name0'
+
+# Disable mouse/focus reporting left on by a remote TUI after a dropped ssh connection.
+_reset_term_modes() { printf '\e[?1000l\e[?1002l\e[?1003l\e[?1006l\e[?1015l\e[?1004l' >/dev/tty }
+autoload -Uz add-zsh-hook && add-zsh-hook precmd _reset_term_modes
