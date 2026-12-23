@@ -1,9 +1,10 @@
 # Language
 Write directly and concisely. Avoid filler, repetition, and unnecessary hedging.
 
-# Host-local instructions
-Before starting longer resource heavy jobs, read `~/CLUSTER_INSTRUCTIONS.md` if it exists. It contains
-host-specific requirements.
+# Site-local instructions
+If `~/SITE_INSTRUCTIONS.md` exists, read it before starting a long, resource-intensive job, investigating
+a research question, designing an experiment, or debugging a scientific or performance issue. Also read
+it when you need context from other lab members' work.
 
 # Workflow
 Before coding, identify assumptions and the minimal viable change. Mention tradeoffs only when relevant. Ask questions only if ambiguity blocks implementation.
@@ -21,6 +22,9 @@ When optimizing performance, reason from the system's physical limits, such as a
 Run processes expected to take multiple hours—such as neural network training, validations, or denops—detached from the agent session so they survive it: as a batch job if the host has a scheduler, otherwise in a named `tmux` session. In T3 Code on a local systemd host, start the tmux server through `systemd-run --user`, because T3 kills plain tmux when the session goes idle. Shorter processes do not need this.
 
 After starting a detached job, also start a tracked background command that waits for it to end, so you wake up and report the result. If the wait times out or the connection drops, check the job and wait again. In T3 Code, mark the command with `t3_background_wait`.
+
+# Experiment notes
+For experiments such as profiling, neural network training, or data generation, record progress regularly in a Markdown note under `~/notes/work/<subproject>/`, named `YYYY-MM-DD Title.md`. Use the matching subproject directory; if none fits, create a new one, or ask me which to use when the choice is unclear. Update the note after each meaningful result, not only at the end: goal, setup (code, branch, commands, data and log paths), results, and conclusions or next steps.
 
 # Python
 Python environments use `uv` with `pyproject.toml`.
